@@ -1,0 +1,179 @@
+{
+  "progress_url": "",
+  "courses": [
+    {
+      "id": "ada",
+      "name": "Applied Data Analysis (CS401)",
+      "phases": [
+        {
+          "title": "Phase 1: Foundations & Data Wrangling",
+          "tasks": [
+            {
+              "id": "ada-00",
+              "title": "Setup & Intro to Tools",
+              "xp": 50,
+              "files": "2026-main/Exercises/00 - Intro to Tools/Intro to Jupyter Notebooks.ipynb, good_coding_practices.ipynb, Data/*",
+              "prompt": "Walk me through 2026-main/Exercises/00 - Intro to Tools/good_coding_practices.ipynb and summarize the key Python/Jupyter habits I need for fast, bug-free coding during the CS401 exam."
+            },
+            {
+              "id": "ada-hw0",
+              "title": "Optional Homework 0 (Environment Check)",
+              "xp": 50,
+              "files": "2026-main/Homework/00 - Optional Homework/README.md, h0_sample_solution.ipynb",
+              "prompt": "Review my setup and quiz me on basic NumPy/Pandas checks from h0_sample_solution.ipynb to ensure I'm ready for the exam dry run."
+            },
+            {
+              "id": "ada-01",
+              "title": "Exercise 01: Handling Data (Pandas I & II + Happiness)",
+              "xp": 150,
+              "files": "2026-main/Exercises/01 - Handling data/Intro to Pandas I.ipynb, Intro to Pandas II.ipynb, Happiness.ipynb (Sol: Happiness_solution.ipynb), Data/happiness2020.csv",
+              "prompt": "Act as a CS401 TA. Guide me step-by-step through Happiness.ipynb using happiness2020.csv without giving away the full code at once. Test my understanding of groupby, merging, and missing data."
+            },
+            {
+              "id": "ada-02",
+              "title": "Exercise 02: Data Visualization & Web Data",
+              "xp": 100,
+              "files": "2026-main/Exercises/02 - Data viz and data from the web/Becoming a DataVizard exercise.ipynb, Data from the Web.ipynb, Data/blockbusters.csv",
+              "prompt": "Explain the visualization pitfalls shown in Becoming a DataVizard exercise.ipynb (especially log scales and heavy tails) and give me 3 Matplotlib/Seaborn snippets to put on my A4 cheat sheet."
+            }
+          ]
+        },
+        {
+          "title": "Phase 2: Statistics, Regression & Causality",
+          "tasks": [
+            {
+              "id": "ada-03",
+              "title": "Exercise 03: Describing Data",
+              "xp": 150,
+              "files": "2026-main/Exercises/03 - Describing data/Describing_data_exercise.ipynb, data/acs2015_county_data.csv",
+              "prompt": "Help me solve Describing_data_exercise.ipynb on acs2015_county_data.csv. Quiz me on choosing between parametric vs. non-parametric tests, bootstrapping, and interpreting p-values/confidence intervals."
+            },
+            {
+              "id": "ada-04",
+              "title": "Exercise 04: Regression Analysis",
+              "xp": 150,
+              "files": "2026-main/Exercises/04 - Regression analysis/Regression_analysis.ipynb, data/heart_failure_clinical_records_dataset.csv",
+              "prompt": "Using heart_failure_clinical_records_dataset.csv, explain the difference between statsmodels OLS/Logit summaries and sklearn models in Regression_analysis.ipynb. Drill me on interpreting interaction terms and odds ratios."
+            },
+            {
+              "id": "ada-05",
+              "title": "Lecture 6 & Exercise 05: Causal Analysis of Observational Data",
+              "xp": 200,
+              "files": "2026-main/Exercises/05 - Causal analysis of observational data/Observational studies exercise.ipynb, data/lalonde.csv",
+              "prompt": "Walk me through Propensity Score Matching and confounding in Observational studies exercise.ipynb (lalonde.csv). Explain what I need to watch out for regarding correlation vs. causation for the exam."
+            }
+          ]
+        },
+        {
+          "title": "Phase 3: Machine Learning",
+          "tasks": [
+            {
+              "id": "ada-06",
+              "title": "Exercise 06: Supervised Learning",
+              "xp": 150,
+              "files": "2026-main/Exercises/06 - Learning from data - Supervised learning/SupervisedLearning.ipynb, data/Advertising.csv, data/titanic.xls",
+              "prompt": "Quiz me on precision, recall, F1, ROC-AUC, and cross-validation using the titanic.xls and Advertising.csv tasks from SupervisedLearning.ipynb."
+            },
+            {
+              "id": "ada-07",
+              "title": "Exercise 07: Applied Machine Learning",
+              "xp": 150,
+              "files": "2026-main/Exercises/07 - Learning from data - Applied machine learning/AppliedML.ipynb, data/aac_intakes_outcomes.csv",
+              "prompt": "Help me build a clean ML pipeline (preprocessing, feature encoding, hyperparameter tuning, avoiding data leakage) for AppliedML.ipynb."
+            },
+            {
+              "id": "ada-08",
+              "title": "Exercise 08: Unsupervised Learning",
+              "xp": 150,
+              "files": "2026-main/Exercises/08 - Learning from data - Unsupervised learning/Unsupervised_Learning.ipynb, seeds_dataset.csv, wine-clustering.csv",
+              "prompt": "Explain K-means, hierarchical clustering, silhouette scores, and PCA variance explained using Unsupervised_Learning.ipynb."
+            }
+          ]
+        },
+        {
+          "title": "Phase 4: Text, Networks & Scaling Up",
+          "tasks": [
+            {
+              "id": "ada-09",
+              "title": "Exercise 09: Handling Text (NLP)",
+              "xp": 150,
+              "files": "2026-main/Exercises/09 - Handing text/Handling_text_exercise_1.ipynb, Handling_text_exercise_2.ipynb, books/*, data/all_scripts.txt",
+              "prompt": "Guide me through TF-IDF, tokenization, and spaCy/text preprocessing in Handling_text_exercise_1.ipynb and _2.ipynb."
+            },
+            {
+              "id": "ada-10",
+              "title": "Exercise 10: Handling Networks",
+              "xp": 150,
+              "files": "2026-main/Exercises/10 - Handling networks/HandlingNetworks_Tutorial_Exercises.ipynb, data/quakers/*",
+              "prompt": "Help me master networkx basics from HandlingNetworks_Tutorial_Exercises.ipynb: degree, betweenness/closeness centrality, connected components, and shortest paths."
+            },
+            {
+              "id": "ada-11",
+              "title": "Exercise 11: Scaling Up",
+              "xp": 150,
+              "files": "2026-main/Exercises/11 - Scaling up/ScalingUp_Tutorial.ipynb, ScalingUp_Exercises.ipynb, hw2_utils.py",
+              "prompt": "Summarize the key concepts of ScalingUp_Tutorial.ipynb and ScalingUp_Exercises.ipynb (vectorization, chunking, PySpark/distributed ideas) likely to appear as conceptual exam questions."
+            }
+          ]
+        },
+        {
+          "title": "Phase 5: Past Exams & Mock Prep",
+          "tasks": [
+            {
+              "id": "ada-dryrun",
+              "title": "2026 Exam Dry Run",
+              "xp": 50,
+              "files": "2026-main/Exam/README.md, exam_dryrun.ipynb, requirements.txt",
+              "prompt": "Check that I understand the submission rules and environment requirements from 2026-main/Exam/README.md."
+            },
+            {
+              "id": "ada-ex2017",
+              "title": "Past Exam: 2017",
+              "xp": 150,
+              "files": "Exams/2017/README.md, pokemon.csv, combats.csv",
+              "prompt": "Act as an exam proctor. Give me a timed breakdown of Exams/2017/README.md and review my approach to analyzing pokemon.csv and combats.csv."
+            },
+            {
+              "id": "ada-ex2018",
+              "title": "Past Exam: 2018",
+              "xp": 150,
+              "files": "Exams/2018/README.md, final_exam.ipynb, data/all_scripts.txt, helpers/*",
+              "prompt": "Review the NLP and regression tasks in Exams/2018/final_exam.ipynb and test my debugging logic on any parts I get stuck on."
+            },
+            {
+              "id": "ada-ex2020",
+              "title": "Past Exam: 2020",
+              "xp": 200,
+              "files": "Exams/2020/README.md, exam.ipynb, data/*.tsv.gz",
+              "prompt": "Walk me through the graph/path analysis strategy for Exams/2020/exam.ipynb and explain how to avoid memory bottlenecks with .tsv.gz files."
+            },
+            {
+              "id": "ada-ex2022",
+              "title": "Past Exam: 2022",
+              "xp": 200,
+              "files": "Exams/2022/Exam/README.md, exam.ipynb, exam_sol.ipynb, wiki-RfA.csv.gz",
+              "prompt": "Compare my solutions for Exams/2022/Exam/exam.ipynb against exam_sol.ipynb and highlight any statistical or causal reasoning errors I made."
+            },
+            {
+              "id": "ada-cheat",
+              "title": "Craft Double-Sided Handwritten A4 Cheat Sheet",
+              "xp": 100,
+              "files": "Handwritten A4 (no AI allowed during exam)",
+              "prompt": "Help me distill the most critical Pandas, Statsmodels, Scipy, Sklearn, NetworkX, and Causal Inference formulas/syntax into a compact 2-page A4 cheat sheet layout."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "asp",
+      "name": "Applied Signal Processing",
+      "phases": []
+    },
+    {
+      "id": "img1",
+      "name": "Image Processing I",
+      "phases": []
+    }
+  ]
+}

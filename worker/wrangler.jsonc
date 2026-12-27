@@ -1,0 +1,14 @@
+{
+  "name": "exam-prep-progress",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "SITE_ORIGIN": "https://ierad05.github.io"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "PROGRESS_KV",
+      "id": "<YOUR_KV_NAMESPACE_ID>"
+    }
+  ]
+}

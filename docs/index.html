@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPFL Exam Prep Hub</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --xp: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container { max-width: 900px; margin: 0 auto; }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    h1 { font-size: 1.5rem; }
+
+    .badge {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--xp);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .progress-wrap { margin-top: 1rem; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--success));
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .sync-status {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+      text-align: right;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .tab.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    .phase { margin-bottom: 1.5rem; }
+
+    .phase-title {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+
+    .task.done {
+      border-color: rgba(34, 197, 94, 0.5);
+      opacity: 0.75;
+    }
+
+    .task-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .task-header input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--success);
+      cursor: pointer;
+    }
+
+    .task-title { font-weight: 600; flex: 1; }
+    .task.done .task-title { text-decoration: line-through; color: var(--muted); }
+
+    .xp-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--xp);
+      background: rgba(245, 158, 11, 0.12);
+      padding: 0.15rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .task-details {
+      margin-top: 0.75rem;
+      padding-left: 2rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .path-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.65rem;
+      font-family: ui-monospace, monospace;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      margin: 0.35rem 0 0.6rem;
+      word-break: break-all;
+    }
+
+    .prompt-row { display: flex; gap: 0.5rem; align-items: flex-start; }
+
+    .prompt-text {
+      flex: 1;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+      color: #e2e8f0;
+      font-style: italic;
+    }
+
+    .copy-btn {
+      background: var(--border);
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      padding: 0.45rem 0.7rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: var(--accent); color: #0f172a; }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Semester Exam Prep Hub</h1>
+          <div style="color: var(--muted); font-size: 0.9rem;">Boss Fight: CS401 Final Exam - Tue, Jan 12, 2027 (15:15-18:15)</div>
+        </div>
+        <div class="badge" id="rankBadge">Novice Analyst</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="xpText">0 / 0 XP</span>
+          <span id="pctText">0%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="sync-status" id="syncStatus">Loading...</div>
+      </div>
+    </header>
+
+    <div class="tabs" id="tabs"></div>
+    <main id="content"></main>
+  </div>
+
+  <script>
+    const LOCAL_KEY = "epfl_exam_prep_done_v1";
+    let appData = null;
+    let doneIds = new Set();
+    let activeCourseId = null;
+
+    function getRank(xp) {
+      if (xp >= 1901) return "ADA Master";
+      if (xp >= 1201) return "Causal Detective";
+      if (xp >= 501) return "Data Wrangler";
+      return "Novice Analyst";
+    }
+
+    function setStatus(msg) {
+      document.getElementById("syncStatus").textContent = msg;
+    }
+
+    async function loadData() {
+      const res = await fetch("./data.json", { cache: "no-store" });
+      if (!res.ok) throw new Error(`Could not load data.json (${res.status})`);
+      appData = await res.json();
+      activeCourseId = appData.courses[0].id;
+
+      try {
+        const local = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+        doneIds = new Set(local);
+      } catch {}
+
+      render();
+
+      if (appData.progress_url) {
+        try {
+          setStatus("Syncing from Cloudflare...");
+          const r = await fetch(appData.progress_url);
+          if (r.ok) {
+            const remote = await r.json();
+            if (Array.isArray(remote.done)) {
+              doneIds = new Set(remote.done);
+              localStorage.setItem(LOCAL_KEY, JSON.stringify([...doneIds]));
+              render();
+            }
+            setStatus("Synced with Cloudflare KV");
+          } else {
+            setStatus("Local mode (Cloudflare GET failed)");
+          }
+        } catch {
+          setStatus("Local mode (Offline / Worker unreachable)");
+        }
+      } else {
+        setStatus("Local mode (No progress_url configured in data.json)");
+      }
+    }
+
+    async function saveProgress() {
+      const arr = [...doneIds];
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(arr));
+      updateStats();
+
+      if (appData.progress_url) {
+        try {
+          setStatus("Saving to Cloudflare...");
+          const r = await fetch(appData.progress_url, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ done: arr, updated_at: new Date().toISOString() })
+          });
+          setStatus(r.ok ? "Saved to Cloudflare KV" : "Saved locally (Cloudflare PUT failed)");
+        } catch {
+          setStatus("Saved locally (Offline)");
+        }
+      }
+    }
+
+    function updateStats() {
+      let totalXP = 0;
+      let earnedXP = 0;
+
+      for (const course of appData.courses) {
+        for (const phase of course.phases) {
+          for (const task of phase.tasks) {
+            totalXP += task.xp;
+            if (doneIds.has(task.id)) earnedXP += task.xp;
+          }
+        }
+      }
+
+      const pct = totalXP ? Math.round((earnedXP / totalXP) * 100) : 0;
+      document.getElementById("xpText").textContent = `${earnedXP} / ${totalXP} XP`;
+      document.getElementById("pctText").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("rankBadge").textContent = getRank(earnedXP);
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("tabs");
+      tabsEl.innerHTML = "";
+
+      for (const course of appData.courses) {
+        const button = document.createElement("button");
+        button.className = "tab" + (course.id === activeCourseId ? " active" : "");
+        button.textContent = course.name;
+        button.onclick = () => {
+          activeCourseId = course.id;
+          render();
+        };
+        tabsEl.appendChild(button);
+      }
+    }
+
+    function renderContent() {
+      const main = document.getElementById("content");
+      main.innerHTML = "";
+      const course = appData.courses.find(item => item.id === activeCourseId);
+
+      if (!course.phases.length) {
+        main.innerHTML = `<div class="empty-state">No tasks added yet for <strong>${course.name}</strong>.<br>Edit <code>docs/data.json</code> when you have the files!</div>`;
+        return;
+      }
+
+      for (const phase of course.phases) {
+        const section = document.createElement("section");
+        section.className = "phase";
+        section.innerHTML = `<h2 class="phase-title">${phase.title}</h2>`;
+
+        for (const task of phase.tasks) {
+          const isDone = doneIds.has(task.id);
+          const card = document.createElement("div");
+          card.className = "task" + (isDone ? " done" : "");
+          card.innerHTML = `
+            <label class="task-header">
+              <input type="checkbox" ${isDone ? "checked" : ""}>
+              <span class="task-title"></span>
+              <span class="xp-pill">+${task.xp} XP</span>
+            </label>
+            <div class="task-details">
+              <div><strong>Files:</strong></div>
+              <div class="path-box"></div>
+              <div><strong>Gemini Prompt:</strong></div>
+              <div class="prompt-row">
+                <div class="prompt-text"></div>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+            </div>
+          `;
+
+          card.querySelector(".task-title").textContent = task.title;
+          card.querySelector(".path-box").textContent = task.files;
+          card.querySelector(".prompt-text").textContent = task.prompt;
+
+          card.querySelector("input").addEventListener("change", event => {
+            if (event.target.checked) doneIds.add(task.id);
+            else doneIds.delete(task.id);
+            card.classList.toggle("done", event.target.checked);
+            saveProgress();
+          });
+
+          const copyButton = card.querySelector(".copy-btn");
+          copyButton.addEventListener("click", async () => {
+            await navigator.clipboard.writeText(task.prompt);
+            copyButton.textContent = "Copied!";
+            setTimeout(() => copyButton.textContent = "Copy", 1500);
+          });
+
+          section.appendChild(card);
+        }
+
+        main.appendChild(section);
+      }
+    }
+
+    function render() {
+      updateStats();
+      renderTabs();
+      renderContent();
+    }
+
+    loadData().catch(error => {
+      document.getElementById("content").innerHTML =
+        `<div class="empty-state">${error.message}</div>`;
+      setStatus("Failed to load app data");
+    });
+  </script>
+</body>
+</html>
